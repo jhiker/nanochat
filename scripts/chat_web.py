@@ -337,6 +337,7 @@ async def chat_completions(request: ChatRequest):
 
         conversation_tokens = [bos]
         for message in request.messages:
+            print(f"message: {message.role} {message.content}")
             if message.role == "user":
                 conversation_tokens.append(user_start)
                 conversation_tokens.extend(worker.tokenizer.encode(message.content))
